@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Réglages – Voix vers Claude</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#17201e);--fg:light-dark(#18211f,#e8eeec);--mut:light-dark(#5c6a66,#9daca7);--line:light-dark(#d3dbd8,#34413d);--acc:light-dark(#0b6b5c,#62c9b4);--on:light-dark(#fff,#0c1c18)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Segoe UI",sans-serif}main{max-width:620px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:26px;margin:0 0 24px}fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0}legend{font-weight:650;padding:0 10px 0 0}
+label{display:block;margin:10px 0}label small,p{color:var(--mut);font-size:14px}label small{display:block;margin-left:26px}input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0 8px 0 0;width:16px;height:16px;vertical-align:-2px}
+input:not([type=radio],[type=checkbox]){display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;margin-top:4px}
+button{font:inherit;font-weight:600;padding:8px 16px;border:0;border-radius:8px;background:var(--acc);color:var(--on);cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<main><h1>Réglages</h1>
+<fieldset id="micro"><legend>Micro</legend><p id="micState"></p><button id="mic">Autoriser le micro</button></fieldset>
+<fieldset><legend>Transcription</legend>
+<label><input type="radio" name="engine" value="chrome">Chrome, en direct<small>Le texte s'affiche pendant l'écoute. L'audio est traité par Google.</small></label>
+<label><input type="radio" name="engine" value="whisper">Locale (Whisper)<small>L'audio reste sur ce PC. Le texte arrive après l'arrêt. Téléchargement d'environ 80 Mo la première fois.</small></label>
+<label><input type="checkbox" id="autoSend">Envoyer dès l'arrêt, sans relecture</label></fieldset>
+<fieldset><legend>Destination</legend>
+<label><input type="radio" name="dest" value="chat">Discussion claude.ai ouverte<small>Les conditions d'utilisation de claude.ai interdisent l'accès par script sans autorisation : à utiliser en connaissance de cause.</small></label>
+<label><input type="radio" name="dest" value="api">API Anthropic<small>Accès prévu pour les programmes, facturé à l'usage. N'utilise pas vos discussions existantes.</small></label>
+<label><input type="checkbox" id="short">Réponses courtes<small>Ajoute à chaque message : « Réponds en 2 phrases maximum, sans outil ni recherche. »</small></label><div id="api"><label>Clé API<input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label><label>Modèle<input id="apiModel" spellcheck="false"></label><p>La clé est enregistrée en clair dans ce profil Chrome.</p></div></fieldset>
+<p role="status" id="saved"></p></main><script src="options.js"></script></html>
